@@ -63,6 +63,28 @@ button.busy{pointer-events:none;opacity:.7}
 label{display:grid;gap:6px;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--mute)}
 #pv{background:rgba(246,243,240,.97)}
 .box>.row:last-child{position:sticky;bottom:-26px;z-index:1;background:#fff;padding:12px 0 2px;box-shadow:0 -14px 14px -12px rgba(41,37,37,.12)}
+.box.wide{width:min(900px,100%)}
+.edg{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}.edf{display:grid;gap:12px}
+.hl{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
+#efull{position:relative;display:grid;width:fit-content;max-width:100%;margin:0 auto 16px;cursor:crosshair;touch-action:none;background:var(--off);user-select:none}
+#efi{display:block;max-width:100%;max-height:44vh;width:auto;height:auto;pointer-events:none}
+#efrect{position:absolute;border:1.5px dashed var(--wine);background:rgba(114,47,64,.10);pointer-events:none}
+#efoc{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;background:var(--wine);box-shadow:0 0 0 1.5px var(--wine),0 4px 10px rgba(41,37,37,.35);pointer-events:none}
+#ecw{max-width:220px;margin:0 auto}#ecrop{position:relative;overflow:hidden;background:var(--off);box-shadow:0 0 0 1px rgba(41,37,37,.1)}
+#ecrop img{width:100%;height:100%;object-fit:cover;display:block;scale:var(--z,1);transform-origin:var(--po,50% 30%)}
+#ecrop.stm{padding:12px}#ecrop.stc{outline:1px solid rgba(114,47,64,.62);outline-offset:7px;margin:8px}
+#ecbadge{position:absolute;left:0;bottom:0;background:var(--wine);color:#fff;font-size:9px;font-weight:500;letter-spacing:.16em;padding:3px 8px}
+label output{color:var(--wine);font-weight:500;margin-left:6px}input[type=range]{padding:0;border:0;background:none;accent-color:var(--wine);height:28px}
+label.ck{display:flex;align-items:center;gap:10px;color:var(--ink)}label.ck input{width:20px;height:20px;accent-color:var(--wine)}
+.note{font-size:12px;color:#8a5a00}
+#warn{margin:0 20px 14px;padding:12px 14px;border:1px solid #c9a35e;background:#fbf5e8;color:#5c4210;font-size:13px}#warn b{color:#4a350b}
+.star{width:100%}.star.on{background:var(--wine);border-color:var(--wine);color:#fff}.star.on:hover{background:var(--deep);border-color:var(--deep)}
+.df{position:absolute;left:0;bottom:0;background:var(--wine);color:#fff;font-size:9px;font-weight:500;letter-spacing:.16em;padding:3px 8px}
+.im img{scale:var(--z,1);transform-origin:var(--po,50% 30%)}
+@media (max-width:760px){.edg{grid-template-columns:1fr}
+  .edp{position:sticky;top:-26px;z-index:3;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"a b" "c d";gap:4px 12px;padding:6px 0 10px;align-items:start;box-shadow:0 10px 12px -10px rgba(41,37,37,.28)}
+  .edp>p:nth-child(1){grid-area:a}.edp>#efull{grid-area:c;margin:0;max-height:170px}.edp>p:nth-child(3){grid-area:b}.edp>#ecw{grid-area:d;max-width:none;margin:0}
+  #efi{max-height:170px}.hl{font-size:10px;line-height:1.3}}
 .pvb{display:flex;flex-direction:column;gap:12px;width:100%;height:100%}.pvb iframe{flex:1;border:1px solid var(--line);background:#fff;margin:0 auto;width:100%;transition:width .4s var(--ease)}
 @media (max-width:640px){input,textarea,select{font-size:16px}#igin{flex:1 1 140px;width:auto}.bar h1{font-size:18px}}
 @media (max-width:520px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 10px 80px}#dz{margin:4px 10px 14px}#imp{margin:0 10px 14px}.ft button{padding:7px 6px}.bar{padding-inline:12px}#st{padding-inline:12px}}
@@ -84,18 +106,35 @@ label{display:grid;gap:6px;font-size:12px;font-weight:500;letter-spacing:.04em;c
     <input id="igin" type="text" placeholder="Instagram (sem @)" aria-label="Instagram (sem @)" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="60">
     <button type="button" id="pvb">PRÉVIA</button><button type="button" class="go" id="sv">SALVAR</button><button type="button" id="out">SAIR</button></header>
   <div id="st" role="status" aria-live="polite"></div>
+  <div id="warn" role="note" hidden><b>O banco ainda está no modelo antigo.</b> Por isso o limite continua em 8 fotos e destaque, estilo e zoom ficam desligados. Para liberar 15 fotos, rode o arquivo <b>supabase-15-fotos.sql</b> no Supabase (SQL Editor) e recarregue esta página. Suas fotos não são afetadas.</div>
   <label id="dz"><input id="fi" class="vh" type="file" accept="image/*" multiple><span><b>Arraste fotos para cá</b> ou <u>escolha no aparelho</u></span></label>
   <button type="button" id="imp" hidden>IMPORTAR FOTOS ATUAIS DO SITE</button>
   <div id="grid"></div>
 </section>
 </main>
 <input id="rf" type="file" accept="image/*" hidden>
-<div class="ov" id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="edt"><div class="box"><h2 id="edt">EDITAR FOTO</h2>
-  <label>Título<input id="e1" type="text" maxlength="80"></label>
-  <label>Descrição<textarea id="e2" rows="3" maxlength="300"></textarea></label>
-  <label>Texto alternativo (descreve a foto para quem não enxerga)<input id="e3" type="text" maxlength="200"></label>
-  <label>Formato<select id="e4"><option value="1.5">Retrato alto (2:3)</option><option value="1.33">Retrato clássico (3:4)</option><option value="1.25">Retrato (4:5)</option><option value="1">Quadrado (1:1)</option><option value="0.9">Quase quadrado</option><option value="0.8">Paisagem (5:4)</option><option value="0.67">Paisagem ampla (3:2)</option></select></label>
-  <label>Enquadramento<select id="e5"><option value="50% 15%">Topo</option><option value="50% 30%">Rosto</option><option value="50% 50%">Centro</option><option value="50% 80%">Base</option></select></label>
+<div class="ov" id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="edt"><div class="box wide"><h2 id="edt">EDITAR FOTO</h2>
+  <div class="edg">
+    <div class="edp">
+      <p class="hl">Foto inteira — toque ou arraste para marcar o ponto principal (rosto, silhueta)</p>
+      <div id="efull"><img id="efi" alt=""><i id="efrect" aria-hidden="true"></i><i id="efoc" aria-hidden="true"></i></div>
+      <p class="hl">Como aparece no site</p>
+      <div id="ecw"><div id="ecrop"><img id="eci" alt=""><span id="ecbadge" hidden>DESTAQUE</span></div></div>
+    </div>
+    <div class="edf">
+      <label>Título<input id="e1" type="text" maxlength="80"></label>
+      <label>Descrição<textarea id="e2" rows="2" maxlength="300"></textarea></label>
+      <label>Texto alternativo (descreve a foto para quem não enxerga)<input id="e3" type="text" maxlength="200"></label>
+      <label>Proporção<select id="e4"><option value="1.25">Retrato 4:5 — corpo inteiro e retratos</option><option value="1.3333">Retrato 3:4 — meio corpo e closes</option><option value="1.5">Retrato alto 2:3</option><option value="1">Quadrado 1:1</option><option value="0.8">Horizontal 5:4</option><option value="0.6667">Horizontal 3:2 — editorial</option></select></label>
+      <label>Enquadramento rápido<select id="e5"><option value="50% 15%">Topo</option><option value="50% 30%">Rosto</option><option value="50% 50%">Centro</option><option value="50% 80%">Base</option><option value="custom">Personalizado</option></select></label>
+      <label>Posição horizontal <output id="o6"></output><input id="e6" type="range" min="0" max="100" step="1"></label>
+      <label>Posição vertical <output id="o7"></output><input id="e7" type="range" min="0" max="100" step="1"></label>
+      <label>Aproximação (zoom) <output id="o8"></output><input id="e8" type="range" min="100" max="250" step="5"></label>
+      <label>Estilo de apresentação<select id="e9"><option value="classico">Clássico</option><option value="moldura">Moldura (passe-partout)</option><option value="contorno">Contorno em vinho</option></select></label>
+      <label class="ck"><input id="e10" type="checkbox"> Foto de destaque (aparece maior no site)</label>
+      <p id="ehint" class="note" hidden>Destaque, estilo e zoom serão liberados depois de rodar o arquivo supabase-15-fotos.sql no Supabase.</p>
+    </div>
+  </div>
   <div class="row"><button type="button" id="e0">CANCELAR</button><button type="button" class="go" id="eok">APLICAR</button></div></div></div>
 <div class="ov" id="pv" hidden role="dialog" aria-modal="true" aria-label="Prévia do site"><div class="pvb"><div class="row"><span>PRÉVIA — como os visitantes verão</span><span><button type="button" id="pd">COMPUTADOR</button> <button type="button" id="pm">CELULAR</button> <button type="button" id="px">FECHAR</button></span></div><iframe id="fr" title="Prévia do site"></iframe></div></div>
 <div class="ov" id="cf" hidden role="alertdialog" aria-modal="true" aria-labelledby="cft" aria-describedby="cfm"><div class="box"><h2 id="cft">Confirmar</h2><p id="cfm"></p><div class="row"><button type="button" id="cfno">CANCELAR</button><button type="button" id="cfok"></button></div></div></div>
@@ -107,13 +146,14 @@ label{display:grid;gap:6px;font-size:12px;font-weight:500;letter-spacing:.04em;c
 <script src="supabase.js"></script>
 <script src="../config.js"></script>
 <script>
-const C=window.SITE_CONFIG||{},$=s=>document.querySelector(s),MAX=8,LIB=24,ok=C.url&&C.anonKey&&!C.url.includes('SEU');
+const C=window.SITE_CONFIG||{},$=s=>document.querySelector(s),LIB=30,ok=C.url&&C.anonKey&&!C.url.includes('SEU');
 const EASE_Q=.92;
-let sb,S=[],gone=[],trash=[],dirty=false,busy=false,drag=-1,rep=-1,ed=-1,legacy=null,loaded=false;
+let MAX=8,EXT=false,sb,S=[],gone=[],trash=[],dirty=false,busy=false,drag=-1,rep=-1,ed=-1,legacy=null,loaded=false;
 const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/[x]/g,()=>(crypto.getRandomValues(new Uint8Array(1))[0]&15).toString(16)); /* UUID também em navegadores sem randomUUID */
 const used=()=>S.filter(p=>p.published).length,st=t=>{$('#st').textContent=t},pub=p=>sb.storage.from('portfolio').getPublicUrl(p).data.publicUrl;
 const mark=f=>{dirty=true;st('Alterações ainda não salvas. Toque em SALVAR para publicar no site.');render(f)};
-const why=e=>e&&e.gone?'Esta foto foi removida em outro aparelho. Recarregue a página e tente de novo.':/Limite/.test(e.message||'')?'Máximo de 8 fotos no site. Tire alguma do site e tente de novo.':(e.status===401||e.status===403||/row-level|JWT|policy|not authorized|Unauthorized/i.test(e.message||''))?'Sem permissão. Entre de novo com o e-mail da Beatriz.':'Não foi possível salvar ('+(e.message||'erro')+'). Confira a internet e tente de novo.';
+const why=e=>e&&e.gone?'Esta foto foi removida em outro aparelho. Recarregue a página e tente de novo.':/Limite/.test(e.message||'')?(EXT?'Máximo de '+MAX+' fotos no site. Tire alguma do site e tente de novo.':'O banco ainda está no limite de 8 fotos. Rode o arquivo supabase-15-fotos.sql no Supabase para liberar 15.'):(e.status===401||e.status===403||/row-level|JWT|policy|not authorized|Unauthorized/i.test(e.message||''))?'Sem permissão. Entre de novo com o e-mail da Beatriz.':'Não foi possível salvar ('+(e.message||'erro')+'). Confira a internet e tente de novo.';
+const RS=[1.5,1.3333,1.25,1,.8,.6667],snapR=v=>RS.reduce((b,c)=>Math.abs(Math.log(c/v))<Math.abs(Math.log(b/v))?c:b,RS[0]),parsePos=s=>{const m=/(\d+)%\s+(\d+)%/.exec(s||'');return m?[+m[1],+m[2]]:[50,30]};
 const cleanIg=v=>{v=(v||'').trim();try{if(/instagram\.com/i.test(v)){v=new URL(/^https?:/i.test(v)?v:'https://'+v).pathname.split('/').filter(Boolean)[0]||''}}catch(e){}return v.replace(/^@/,'').replace(/[^A-Za-z0-9._]/g,'').slice(0,30)};
 /* ---------- janelas (foco, Esc, Tab preso) ---------- */
 const dlgs=[];
@@ -131,14 +171,15 @@ function ask(title,msg,okLabel,danger){return new Promise(res=>{const d=$('#cf')
 async function prep(f){const bm=await createImageBitmap(f),L=Math.max(bm.width,bm.height);
   try{const enc=(e,q)=>new Promise((res,rej)=>{const k=Math.min(1,e/L),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);c.toBlob(b=>b?res({b,w:c.width,h:c.height}):rej(new Error('encode')),'image/jpeg',q)});
     const full=await enc(2400,EASE_Q),th=L>1200?await enc(1200,.85):null;
-    return{full,th,r:Math.min(1.5,Math.max(.67,Math.round(full.h/full.w*20)/20))}}finally{bm.close&&bm.close()}}
-const mk=(x,o={})=>({id:null,path:'',thumb_path:null,w:x.full.w,tw:x.th?x.th.w:null,r:x.r,pos:'50% 30%',title:'',description:'',alt:'',published:used()<MAX,nf:x.full.b,nt:x.th&&x.th.b,url:URL.createObjectURL(x.th?x.th.b:x.full.b),...o});
+    return{full,th,r:snapR(full.h/full.w)}}finally{bm.close&&bm.close()}}
+const mk=(x,o={})=>({id:null,path:'',thumb_path:null,w:x.full.w,tw:x.th?x.th.w:null,r:x.r,pos:'50% 30%',title:'',description:'',alt:'',feature:false,style:'classico',zoom:1,published:used()<MAX,nf:x.full.b,nt:x.th&&x.th.b,url:URL.createObjectURL(x.th?x.th.b:x.full.b),...o});
 function show(s){$('#login').hidden=!!s;$('#panel').hidden=!s;if(s&&!loaded){loaded=true;load()}if(!s){loaded=false;S=[];gone=[];trash=[];dirty=false;legacy=null;$('#grid').replaceChildren();st('')}}
 async function load(){
   st('Carregando…');
   const a=await sb.from('photos').select('*').order('position'),b=await sb.from('site').select('insta').eq('id',1).maybeSingle();
   if(a.error){loaded=false;st('Não foi possível carregar ('+(a.error.message||'erro')+'). Confira a internet e o config.js.');return}
-  S=a.data.map(r=>({id:r.id,path:r.path,thumb_path:r.thumb_path,w:r.width,tw:r.thumb_width,r:+r.ratio,pos:r.pos,title:r.title||'',description:r.description||'',alt:r.alt||'',published:r.published,url:pub(r.thumb_path||r.path)}));
+  S=a.data.map(r=>({id:r.id,path:r.path,thumb_path:r.thumb_path,w:r.width,tw:r.thumb_width,r:+r.ratio,pos:r.pos,title:r.title||'',description:r.description||'',alt:r.alt||'',published:r.published,feature:!!r.feature,style:r.style||'classico',zoom:+r.zoom||1,url:pub(r.thumb_path||r.path)}));
+  const pr=await sb.from('photos').select('feature,style,zoom').limit(1);EXT=!pr.error;MAX=EXT?15:8;$('#warn').hidden=EXT;
   $('#igin').value=(b.data&&b.data.insta)||'';gone=[];dirty=false;st('');render();
   if(!S.length)fetch('../photos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{legacy=j;render()}).catch(()=>{})}
 function render(f){
@@ -146,9 +187,9 @@ function render(f){
   $('#imp').hidden=!(legacy&&legacy.photos&&legacy.photos.length&&!S.length);
   const g=$('#grid');g.innerHTML='';
   S.forEach((p,i)=>{const c=document.createElement('div');c.className='card'+(p.published?'':' off');c.draggable=true;
-    c.innerHTML='<div class="im"><img alt=""><span class="n">'+(i+1)+'</span><span class="tg">'+(p.published?'NO SITE':'FORA DO SITE')+'</span></div><div class="ft"><div class="ti"></div><div class="hint" hidden>Sem texto alternativo</div><div class="mvr"><button type="button" data-a="pb" class="sw'+(p.published?' on':'')+'" aria-pressed="'+p.published+'" aria-label="Foto '+(i+1)+': '+(p.published?'publicada no site':'fora do site')+'">'+(p.published?'Publicada':'Oculta')+'</button><span class="mv"><button type="button" data-a="mp" aria-label="Mover foto '+(i+1)+' para antes"'+(i===0?' disabled':'')+'>‹</button><button type="button" data-a="mn" aria-label="Mover foto '+(i+1)+' para depois"'+(i===S.length-1?' disabled':'')+'>›</button></span></div><div class="acts"><button type="button" data-a="ed" aria-label="Editar foto '+(i+1)+'">Editar</button><button type="button" data-a="rp" aria-label="Trocar a imagem da foto '+(i+1)+'">Trocar</button><button type="button" data-a="dl" class="dg" aria-label="Excluir foto '+(i+1)+'">Excluir</button></div></div>';
-    const im=c.querySelector('img');im.src=p.url;im.style.objectPosition=p.pos;c.querySelector('.im').style.aspectRatio='1/'+p.r;c.querySelector('.ti').textContent=p.title||'Sem título';c.querySelector('.hint').hidden=!!(p.alt||p.title);
-    c.onclick=e=>{const b=e.target.closest('button'),a=b&&b.dataset.a;if(a)({pb:()=>tg(i),mp:()=>mv(i,i-1,'mp'),mn:()=>mv(i,i+1,'mn'),ed:()=>edit(i),rp:()=>{rep=i;$('#rf').click()},dl:()=>del(i)})[a]()};
+    c.innerHTML='<div class="im"><img alt=""><span class="n">'+(i+1)+'</span>'+(p.feature?'<span class="df">DESTAQUE</span>':'')+'<span class="tg">'+(p.published?'NO SITE':'FORA DO SITE')+'</span></div><div class="ft"><div class="ti"></div><div class="hint" hidden>Sem texto alternativo</div><div class="mvr"><button type="button" data-a="pb" class="sw'+(p.published?' on':'')+'" aria-pressed="'+p.published+'" aria-label="Foto '+(i+1)+': '+(p.published?'publicada no site':'fora do site')+'">'+(p.published?'Publicada':'Oculta')+'</button><span class="mv"><button type="button" data-a="mp" aria-label="Mover foto '+(i+1)+' para antes"'+(i===0?' disabled':'')+'>‹</button><button type="button" data-a="mn" aria-label="Mover foto '+(i+1)+' para depois"'+(i===S.length-1?' disabled':'')+'>›</button></span><button type="button" data-a="ft" class="star'+(p.feature?' on':'')+'" aria-pressed="'+!!p.feature+'"'+(EXT?'':' disabled title="Disponível após rodar supabase-15-fotos.sql"')+' aria-label="Foto '+(i+1)+': '+(p.feature?'destaque ligado':'destaque desligado')+'">★ '+(p.feature?'Em destaque':'Destacar')+'</button></div><div class="acts"><button type="button" data-a="ed" aria-label="Editar foto '+(i+1)+'">Editar</button><button type="button" data-a="rp" aria-label="Trocar a imagem da foto '+(i+1)+'">Trocar</button><button type="button" data-a="dl" class="dg" aria-label="Excluir foto '+(i+1)+'">Excluir</button></div></div>';
+    const im=c.querySelector('img');im.src=p.url;im.style.objectPosition=p.pos;im.style.setProperty('--po',p.pos);im.style.setProperty('--z',p.zoom||1);c.querySelector('.im').style.aspectRatio='1/'+p.r;c.querySelector('.ti').textContent=p.title||'Sem título';c.querySelector('.hint').hidden=!!(p.alt||p.title);
+    c.onclick=e=>{const b=e.target.closest('button'),a=b&&b.dataset.a;if(a)({pb:()=>tg(i),ft:()=>{S[i].feature=!S[i].feature;mark({i,a:'ft'})},mp:()=>mv(i,i-1,'mp'),mn:()=>mv(i,i+1,'mn'),ed:()=>edit(i),rp:()=>{rep=i;$('#rf').click()},dl:()=>del(i)})[a]()};
     c.ondragstart=e=>{drag=i;c.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','')}catch(_){}};c.ondragend=()=>{drag=-1;c.classList.remove('dragging')};
     c.ondragover=e=>{if(drag>-1){e.preventDefault();c.classList.add('over')}};c.ondragleave=()=>c.classList.remove('over');
     c.ondrop=e=>{if(drag<0)return;e.preventDefault();e.stopPropagation();const d=drag;drag=-1;mv(d,i)};
@@ -158,10 +199,32 @@ function render(f){
 function mv(a,b,act){if(b<0||b>=S.length||a===b)return;S.splice(b,0,S.splice(a,1)[0]);mark(act?{i:b,a:act}:undefined)}
 function tg(i){const p=S[i];if(!p.published&&used()>=MAX){st('Limite de '+MAX+' fotos no site. Tire uma do site antes de publicar outra.');return}p.published=!p.published;mark({i,a:'pb'})}
 async function del(i){if(!await ask('EXCLUIR FOTO','Esta foto será removida. Só vale depois de SALVAR.','EXCLUIR',true))return;const p=S.splice(i,1)[0];if(p.id)gone.push(p);else if(p.url)URL.revokeObjectURL(p.url);mark()}
-function edit(i){ed=i;const p=S[i],sel=(el,v)=>{[...el.options].filter(o=>o.text==='Atual').forEach(o=>o.remove());if(![...el.options].some(o=>String(o.value)===String(v)))el.add(new Option('Atual',v));el.value=v};
-  $('#e1').value=p.title;$('#e2').value=p.description;$('#e3').value=p.alt;sel($('#e4'),p.r);sel($('#e5'),p.pos);openD($('#ed'),'#e1')}
+let E={};
+function eRefresh(){
+  const{r,x,y,z,style,feature}=E,po=x+'% '+y+'%',ci=$('#eci'),fi=$('#efi');
+  $('#o6').textContent=x+'%';$('#o7').textContent=y+'%';$('#o8').textContent=Math.round(z*100)+'%';
+  $('#efoc').style.left=x+'%';$('#efoc').style.top=y+'%';
+  ci.style.objectPosition=po;ci.style.setProperty('--po',po);ci.style.setProperty('--z',z);
+  const cr=$('#ecrop');cr.style.aspectRatio='1/'+r;cr.className=style==='moldura'?'stm':style==='contorno'?'stc':'';$('#ecbadge').hidden=!feature;
+  const a=(fi.naturalHeight||1)/(fi.naturalWidth||1),s=Math.max(1,r/a),wv=Math.min(1,1/(s*z)),hv=Math.min(1,r/(s*a*z)),rc=$('#efrect'); /* janela da foto que aparece no site */
+  rc.style.left=(x*(1-wv))+'%';rc.style.top=(y*(1-hv))+'%';rc.style.width=wv*100+'%';rc.style.height=hv*100+'%';
+  $('#e5').value=z===1&&['50% 15%','50% 30%','50% 50%','50% 80%'].includes(po)?po:'custom'}
+function edit(i){ed=i;const p=S[i],[x,y]=parsePos(p.pos),sr=$('#e4');
+  [...sr.options].filter(o=>o.text==='Atual').forEach(o=>o.remove());
+  let near=[...sr.options].find(o=>Math.abs(+o.value-p.r)<.011);if(!near){near=new Option('Atual ('+p.r+')',p.r);sr.add(near)}
+  E={r:+near.value,x,y,z:p.zoom||1,style:p.style||'classico',feature:!!p.feature};sr.value=near.value;
+  $('#e1').value=p.title;$('#e2').value=p.description;$('#e3').value=p.alt;
+  $('#e6').value=x;$('#e7').value=y;$('#e8').value=Math.round(E.z*100);$('#e9').value=E.style;$('#e10').checked=E.feature;
+  ['#e8','#e9','#e10'].forEach(s=>{$(s).disabled=!EXT});$('#ehint').hidden=EXT;
+  $('#efi').onload=eRefresh;$('#efi').src=p.url;$('#eci').src=p.url;eRefresh();openD($('#ed'),'#e1')}
+$('#e4').onchange=e=>{E.r=+e.target.value;eRefresh()};
+$('#e5').onchange=e=>{if(e.target.value==='custom')return;const[x,y]=parsePos(e.target.value);E.x=x;E.y=y;E.z=1;$('#e6').value=x;$('#e7').value=y;$('#e8').value=100;eRefresh()};
+$('#e6').oninput=e=>{E.x=+e.target.value;eRefresh()};$('#e7').oninput=e=>{E.y=+e.target.value;eRefresh()};
+$('#e8').oninput=e=>{E.z=+e.target.value/100;eRefresh()};$('#e9').onchange=e=>{E.style=e.target.value;eRefresh()};$('#e10').onchange=e=>{E.feature=e.target.checked;eRefresh()};
+{const ef=$('#efull');let dr=false;const set=e=>{const r=$('#efi').getBoundingClientRect();E.x=Math.round(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)));E.y=Math.round(Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100)));$('#e6').value=E.x;$('#e7').value=E.y;eRefresh()};
+  ef.onpointerdown=e=>{dr=true;try{ef.setPointerCapture(e.pointerId)}catch(_){}set(e)};ef.onpointermove=e=>{if(dr)set(e)};ef.onpointerup=ef.onpointercancel=()=>{dr=false}}
 $('#e0').onclick=()=>closeD($('#ed'));
-$('#eok').onclick=()=>{const p=S[ed];Object.assign(p,{title:$('#e1').value.trim(),description:$('#e2').value.trim(),alt:$('#e3').value.trim(),r:+$('#e4').value,pos:$('#e5').value});closeD($('#ed'));mark({i:ed,a:'ed'})};
+$('#eok').onclick=()=>{const p=S[ed];Object.assign(p,{title:$('#e1').value.trim(),description:$('#e2').value.trim(),alt:$('#e3').value.trim(),r:E.r,pos:E.x+'% '+E.y+'%'});if(EXT)Object.assign(p,{zoom:E.z,style:E.style,feature:E.feature});closeD($('#ed'));mark({i:ed,a:'ed'})};
 ['#e1','#e3'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#eok').click()}}));
 async function add(fs){fs=[...fs].filter(f=>f.type.startsWith('image/'));if(!fs.length){st('Escolha arquivos de imagem (JPG, PNG, WebP).');return}
   st('Preparando fotos…');let skip=0;
@@ -182,7 +245,7 @@ $('#imp').onclick=async()=>{st('Importando fotos atuais…');
 $('#igin').oninput=()=>{dirty=true;$('#sv').disabled=busy;st('Alterações ainda não salvas. Toque em SALVAR para publicar no site.')};
 $('#igin').onblur=()=>{$('#igin').value=cleanIg($('#igin').value)};
 /* ---------- prévia ---------- */
-const sendPv=()=>$('#fr').contentWindow.postMessage({type:'preview',insta:cleanIg($('#igin').value),photos:S.map(p=>({file:p.nf?(p.fu=p.fu||URL.createObjectURL(p.nf)):pub(p.path),r:p.r,pos:p.pos,alt:p.alt||p.title,title:p.title,description:p.description,on:p.published}))},location.origin);
+const sendPv=()=>$('#fr').contentWindow.postMessage({type:'preview',insta:cleanIg($('#igin').value),photos:S.map(p=>({file:p.nf?(p.fu=p.fu||URL.createObjectURL(p.nf)):pub(p.path),r:p.r,pos:p.pos,alt:p.alt||p.title,title:p.title,description:p.description,feature:!!p.feature,style:p.style||'classico',zoom:p.zoom||1,on:p.published}))},location.origin);
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='ready')sendPv()});
 $('#pvb').onclick=()=>{$('#fr').style.width='100%';$('#fr').src='../index.html?preview=1&t='+Date.now();openD($('#pv'),'#px')};
 $('#pd').onclick=()=>{$('#fr').style.width='100%'};$('#pm').onclick=()=>{$('#fr').style.width='390px'};
@@ -202,8 +265,8 @@ async function save(){
     const ids=gone.filter(p=>p.id).map(p=>p.id);
     if(ids.length){const{error}=await sb.from('photos').delete().in('id',ids);if(error)throw error}
     gone.forEach(p=>trash.push(p.path,p.thumb_path,...(p.old||[])));gone=[];
-    const rows=S.map((p,i)=>[p,{position:i+1,path:p.path,thumb_path:p.thumb_path,width:p.w,thumb_width:p.tw,ratio:p.r,pos:p.pos,title:p.title,description:p.description,alt:p.alt,published:p.published}]);
-    for(const[p,row]of[...rows.filter(x=>!x[0].published),...rows.filter(x=>x[0].published)]){ /* ocultas primeiro: o banco recusa mais de 8 publicadas */
+    const rows=S.map((p,i)=>[p,{position:i+1,path:p.path,thumb_path:p.thumb_path,width:p.w,thumb_width:p.tw,ratio:p.r,pos:p.pos,title:p.title,description:p.description,alt:p.alt,published:p.published,...(EXT?{feature:!!p.feature,style:p.style||'classico',zoom:p.zoom||1}:{})}]);
+    for(const[p,row]of[...rows.filter(x=>!x[0].published),...rows.filter(x=>x[0].published)]){ /* ocultas primeiro: o banco recusa mais publicadas que o limite */
       if(p.id){const{data,error}=await sb.from('photos').update(row).eq('id',p.id).select('id');if(error)throw error;if(!data||!data.length)throw{gone:true,message:'gone'}}
       else{const{data,error}=await sb.from('photos').insert(row).select('id').single();if(error)throw error;p.id=data.id}}
     const{error}=await sb.from('site').upsert({id:1,insta:cleanIg($('#igin').value)});if(error)throw error;

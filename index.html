@@ -116,12 +116,13 @@ main{padding-bottom:clamp(64px,10vw,140px)}
 .item.pv{will-change:translate}
 .item.hi{transition-duration:.7s,.9s!important}.item.hi .tile{transition-duration:.85s,.6s!important}.item.hi .tile img{transition-duration:.5s,1.2s!important}
 @media (max-width:859px){.item.pv{will-change:auto}}
-.tile{position:relative;width:100%;overflow:hidden;cursor:zoom-in;background:linear-gradient(145deg,#FAF8F6,var(--off));box-shadow:0 0 0 1px rgba(41,37,37,.07),0 30px 54px -46px rgba(41,37,37,.48);clip-path:inset(0 0 100% 0);transition:clip-path 1.6s var(--ease) var(--d,0s),box-shadow .8s var(--ease),transform .8s var(--ease);-webkit-tap-highlight-color:transparent}
+.tile{position:relative;width:100%;overflow:hidden;cursor:zoom-in;background:var(--off);box-shadow:0 0 0 1px rgba(41,37,37,.07),0 36px 56px -46px rgba(41,37,37,.5);clip-path:inset(0 0 100% 0);transition:clip-path 1.6s var(--ease) var(--d,0s),box-shadow .8s var(--ease);-webkit-tap-highlight-color:transparent}
 .item:nth-child(even) .tile{clip-path:inset(100% 0 0 0)}
 .item.in .tile{clip-path:inset(-70px)}
-.tile img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;opacity:0;transform:scale(1.035);transition:opacity 1.2s var(--ease),transform 1.9s var(--ease);background:transparent}
+.ph{position:relative;width:100%;height:100%;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;scale:var(--z,1);transform-origin:var(--po,50% 30%);opacity:0;transform:scale(1.09);transition:opacity 1.2s var(--ease),transform 1.9s var(--ease)}
 .tile img.ld{opacity:1}.item.in .tile img{transform:scale(1)}
-.tile::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.82);box-shadow:inset 0 0 0 1px rgba(41,37,37,.035);opacity:0;transform:scale(.985);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
+.tile::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.9);opacity:0;transform:scale(.98);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
 .tile:focus-visible::after{opacity:1;transform:none}
 .tile::before{content:"";position:absolute;right:16px;bottom:16px;z-index:1;width:38px;height:38px;border-radius:50%;background:linear-gradient(var(--wine),var(--wine)) center/12px 1px no-repeat,linear-gradient(var(--wine),var(--wine)) center/1px 12px no-repeat,rgba(255,255,255,.94);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
 .tile:focus-visible::before{opacity:1;transform:none}
@@ -132,34 +133,11 @@ main{padding-bottom:clamp(64px,10vw,140px)}
 .cap .tt{font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (hover:hover){.tile:hover::before{opacity:1;transform:none}.item:hover .cap .tt{transform:translateX(5px);color:var(--ink)}.item:hover .cap .no{letter-spacing:.3em}.item.in .tile:hover img{transform:scale(1.035);transition-duration:1.2s,1.2s}.item.in .tile:hover{box-shadow:0 0 0 1px rgba(114,47,64,.25),0 44px 64px -46px rgba(41,37,37,.55)}.tile:hover::after{opacity:1;transform:none}.item:hover .cap::before{transform:scaleX(1)}}
 .item.bad .tile{cursor:default;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:11px;font-weight:500;letter-spacing:.3em;text-align:center}
+.item.st-m .tile{padding:clamp(10px,1.7vw,24px);background:var(--off)}
+.item.st-m .tile::after{inset:clamp(20px,2.6vw,36px)}
+.item.st-c .tile{outline:1px solid rgba(114,47,64,.62);outline-offset:9px}
+.item.ft .cap .no{font-size:21px}.item.ft .cap .tt{color:var(--ink)}
 .item.bad .tile img,.item.bad .tile::after,.item.bad .tile::before,.item.bad .cap{display:none}
-/* acabamento editorial da galeria — preserva proporções e enquadramento original */
-.row{column-gap:clamp(14px,2.6vw,32px);row-gap:clamp(22px,3vw,38px)}
-.row .item{position:relative}
-.row .item:nth-child(2){--editorial-shift:1}
-.tile img{max-width:100%;max-height:100%}
-.cap{min-height:28px}
-.cap .no{font-size:18px}
-@media (hover:hover) and (pointer:fine){
-  .item.in .tile:hover img{transform:scale(1.018)}
-  .item.in .tile:hover{transform:translateY(-3px)}
-}
-@media (max-width:859px){
-  #gal{gap:clamp(38px,8vw,72px)}
-  .row.m{column-gap:clamp(10px,2.8vw,18px);row-gap:clamp(18px,4vw,28px)}
-  .row.m .tile{box-shadow:0 0 0 1px rgba(41,37,37,.06),0 18px 34px -30px rgba(41,37,37,.42)}
-  .row.m .cap{gap:8px;margin-top:10px;padding-top:9px}
-  .row.m .cap .no{font-size:15px}
-  .row.m .cap .tt{font-size:9px;letter-spacing:.16em}
-}
-@media (max-width:520px){
-  #gal{gap:42px}
-  .row.m{--gap:12px}
-  .row.m .item{margin-top:calc(var(--o,0)*min(1vw,5px))}
-}
-@media (prefers-reduced-motion:reduce){
-  .item,.tile,.tile img,.cap::before{transition:none!important}
-}
 /* rodapé */
 footer{background:linear-gradient(to bottom,rgba(246,243,240,.55),rgba(246,243,240,.92) 38%);padding:clamp(52px,7vw,88px) 0 clamp(26px,3.5vw,40px)}
 .fbrand{display:flex;align-items:center;gap:clamp(16px,2vw,26px)}
@@ -196,6 +174,7 @@ footer{background:linear-gradient(to bottom,rgba(246,243,240,.55),rgba(246,243,2
 #cap{max-width:min(86vw,560px);font-size:14px;line-height:1.6;color:var(--mute);text-wrap:balance}#cap:empty{display:none}#cap b{display:block;font:400 24px/1.2 var(--serif);letter-spacing:.14em;color:var(--ink);margin-bottom:4px}
 #rail{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px;max-width:min(92vw,560px)}
 #rail:empty{display:none}
+#rail.many{gap:6px}#rail.many button{width:30px;height:40px}
 #rail button{position:relative;width:38px;height:50px;padding:0;border:0;background:var(--off);cursor:pointer;opacity:.5;overflow:hidden;transition:opacity .4s var(--ease),transform .4s var(--ease);-webkit-tap-highlight-color:transparent}
 #rail button img{width:100%;height:100%;object-fit:cover;display:block}
 #rail button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--wine);transform:scaleX(0);transition:transform .5s var(--ease)}
@@ -254,7 +233,7 @@ noscript p{padding:60px 16px;text-align:center;color:var(--mute);font-size:14px}
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
-const MAX=8,EASE='cubic-bezier(.22,.7,.2,1)',RM=matchMedia('(prefers-reduced-motion:reduce)');
+const MAX=15,EASE='cubic-bezier(.22,.7,.2,1)',RM=matchMedia('(prefers-reduced-motion:reduce)');
 let D={insta:''},P=[],tiles=[],idx=0,mob=null,last=null,tm,seq=0,lbOpen=false,raf=0,lastA=-1,tgx=0,tgy=0,cux=0,cuy=0;
 const vis=new Set(),par='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(e=>{e.target.classList.toggle('pv',e.isIntersecting);e.isIntersecting?vis.add(e.target):vis.delete(e.target)});queue()},{rootMargin:'25% 0px 25% 0px'}):null;
 $('#yr').textContent=new Date().getFullYear();
@@ -283,38 +262,54 @@ document.addEventListener('visibilitychange',()=>document.body.classList.toggle(
 {const nb=$('#nbook');if('IntersectionObserver' in window&&nb)new IntersectionObserver(([e])=>nb.setAttribute('aria-current',e.isIntersecting),{rootMargin:'-30% 0px -30% 0px'}).observe($('#gal'))}
 /* transições entre seções: elementos .rv surgem ao entrar na tela */
 {const rv=document.querySelectorAll('.rv');if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.12});rv.forEach(e=>o.observe(e))}else rv.forEach(e=>e.classList.add('in'))}
-/* composição editorial: [colunas, coluna inicial, deslocamento] por foto */
-const DKR=[
- [[[7,3,0]]],
- [[[7,1,0],[4,9,18]]],
- [[[7,1,0],[4,9,14]],[[5,5,0]]],
- [[[7,1,0],[4,9,14]],[[4,2,0],[6,7,10]]],
- [[[7,1,0],[4,9,14]],[[3,1,6],[5,5,0],[3,10,16]]],
- [[[7,1,0],[4,9,14]],[[3,1,6],[5,5,0],[3,10,16]],[[6,4,0]]],
- [[[7,1,0],[4,9,14]],[[3,1,6],[5,5,0],[3,10,16]],[[5,2,6],[6,7,0]]],
- [[[7,1,0],[4,9,14]],[[3,1,6],[5,5,0],[3,10,16]],[[5,2,6],[6,7,0]],[[6,4,0]]]],
-MBR=[
- [[[6,1,0]]],
- [[[6,1,0]],[[4,3,0]]],
- [[[6,1,0]],[[4,3,0]],[[5,1,0]]],
- [[[6,1,0]],[[3,1,0],[3,4,14]],[[5,2,0]]],
- [[[6,1,0]],[[3,1,0],[3,4,14]],[[5,2,0]],[[4,1,0]]],
- [[[6,1,0]],[[3,1,0],[3,4,14]],[[5,2,0]],[[3,1,0],[3,4,14]]],
- [[[6,1,0]],[[3,1,0],[3,4,14]],[[5,2,0]],[[3,1,0],[3,4,14]],[[4,1,0]]],
- [[[6,1,0]],[[3,1,0],[3,4,14]],[[5,2,0]],[[3,1,0],[3,4,14]],[[4,3,0]],[[5,1,0]]]];
-const plan=(n,m)=>(m?MBR:DKR)[Math.min(Math.max(n,1),MAX)-1];
+/* composição editorial: cada foto entra com orientação (V/H) e destaque; o compositor monta as fileiras de um "book".
+   Cada item = [índice da foto, colunas, coluna inicial, deslocamento vertical]. A ordem esquerda→direita sempre segue a ordem do painel. */
+const SP={F:{V:6,H:10},L:{V:5,H:7},M:{V:4,H:5},S:{V:3,H:4}};
+const fitSp=(a,max)=>{a=a.slice();while(a.reduce((x,y)=>x+y,0)>max){const k=a.indexOf(Math.max(...a));if(a[k]<=3)break;a[k]--}return a};
+function spread(sp,from,to){const n=sp.length,left=(to-from+1)-sp.reduce((x,y)=>x+y,0),g=n>1?Math.max(0,Math.floor(left/(n-1))):0;let c=from;return sp.map((w,i)=>{const o=n===1?from+Math.max(0,Math.floor(left/2)):c;c+=w+g;return o})}
+function composeDesktop(L){
+  const n=L.length,rows=[];let i=0,k=0;
+  while(i<n){
+    const a=L[i];
+    if(a.f){
+      if(a.o==='H'){rows.push([[i,SP.F.H,2,0]]);i++}
+      else{const b=L[i+1];
+        if(!b){rows.push([[i,SP.F.V,4,0]]);i++}
+        else{const bs=b.f?(b.o==='H'?6:5):SP.M[b.o];
+          rows.push(k%2===0?[[i,SP.F.V,1,0],[i+1,bs,13-bs,16]]:[[i,SP.F.V,bs>5?1:2,14],[i+1,bs,13-bs,0]]);i+=2}}
+      k++;continue}
+    let run=0;while(i+run<n&&!L[i+run].f&&run<4)run++;
+    let g=Math.min(k%2===0?3:2,run);if(run>1&&run-g===1)g=g===3?2:3;g=Math.min(g,run);
+    const G=L.slice(i,i+g),v=k%3,inset=k%2===1;
+    let roles,off;
+    if(g===3){roles=[['S','L','S'],['L','S','M'],['M','S','L']][v];off=[[10,0,18],[0,16,6],[8,20,0]][v]}
+    else if(g===2){roles=k%2===0?['L','S']:['S','L'];off=k%2===0?[0,18]:[14,0]}
+    else{roles=['L'];off=[0]}
+    const sp=fitSp(G.map((p,j)=>SP[roles[j]][p.o]),inset&&g>1?10:12),st=spread(sp,inset&&g>1?2:1,inset&&g>1?11:12);
+    rows.push(G.map((p,j)=>[i+j,sp[j],st[j],off[j]]));i+=g;k++}
+  return rows}
+function composeMobile(L){
+  const n=L.length,rows=[];let i=0,k=0,pair=false;
+  while(i<n){const a=L[i],b=L[i+1];
+    if(i===0||a.f||a.o==='H'){rows.push([[i,6,1,0]]);i++;pair=false}
+    else if(b&&!b.f&&b.o==='V'&&!pair){rows.push([[i,3,1,0],[i+1,3,4,14]]);i+=2;pair=true}
+    else{rows.push([[i,4,k%2===0?1:3,0]]);i++;pair=false}
+    k++}
+  return rows}
+/* se a Beatriz não marcou nenhum destaque, o book abre com a 1ª foto grande e retoma o ritmo no meio e perto do fim; se marcou, vale exatamente a escolha dela */
+const compose=(m)=>{const n=P.length,any=P.some(p=>p.feature),auto=[0,6,12].filter(x=>x<n&&(x===0||n>=x+3));
+  const L=P.map((p,i)=>({o:Math.min(2,Math.max(.6,+p.r||1.5))<1?'H':'V',f:any?!!p.feature:auto.includes(i)}));return m?composeMobile(L):composeDesktop(L)};
 function gallery(instant){
   const g=$('#gal'),m=mob=innerWidth<860;g.replaceChildren();g.classList.remove('wait');tiles=[];vis.clear();if(par)par.disconnect();lastA=-1;$('#bnum').textContent='';
   $('#count').textContent=P.length?pad(P.length)+(P.length>1?' fotografias':' fotografia'):'';
   if(!P.length){g.innerHTML='<p class="empty">EM BREVE</p>';return}
-  let i=0;
-  plan(P.length,m).forEach(def=>{
+  compose(m).forEach(def=>{
     const row=document.createElement('div');row.className='row'+(m?' m':'');
-    def.forEach(([c,s,o])=>{
-      const n=i++,it=P[n],item=document.createElement('div'),t=document.createElement('div'),r=Math.min(2,Math.max(.6,+it.r||1.5));
-      item.className='item'+(n<2?' hi':'');item.style.cssText='grid-column:'+s+' / span '+c+';--o:'+o;
+    def.forEach(([n,c,s,o])=>{
+      const it=P[n],item=document.createElement('div'),t=document.createElement('div'),ph=document.createElement('div'),r=Math.min(2,Math.max(.6,+it.r||1.5));
+      item.className='item'+(n<2?' hi':'')+(it.feature?' ft':'')+(it.style==='moldura'?' st-m':it.style==='contorno'?' st-c':'');item.style.cssText='grid-column:'+s+' / span '+c+';--o:'+o;
       t.className='tile';t.dataset.n=pad(n+1);t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label','Abrir foto '+(n+1)+(it.title?': '+it.title:''));
-      t.style.aspectRatio='1/'+r;
+      t.style.aspectRatio='1/'+r;ph.className='ph';
       const cp=document.createElement('p'),no=document.createElement('span');cp.className='cap';cp.setAttribute('aria-hidden','true');no.className='no';no.textContent=pad(n+1);cp.append(no);
       if(it.title){const tt=document.createElement('span');tt.className='tt';tt.textContent=it.title;cp.append(tt)}
       const im=new Image();
@@ -323,9 +318,10 @@ function gallery(instant){
         if(!im.dataset.fb&&it.file&&im.getAttribute('src')!==it.file){im.dataset.fb=1;im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=it.file;return}
         item.classList.add('bad');t.textContent='FOTO INDISPONÍVEL';t.removeAttribute('role');t.removeAttribute('tabindex');t.removeAttribute('aria-label');t.onclick=t.onkeydown=null};
       if(it.thumb&&it.tw&&it.w){im.srcset=it.thumb+' '+it.tw+'w,'+it.file+' '+it.w+'w';im.sizes=m?Math.round(c/6*100)+'vw':'(min-width:1240px) '+Math.round(c/12*1112)+'px,'+Math.round(c/12*100)+'vw'}
-      im.src=it.thumb||it.file;im.alt=it.alt||'';im.decoding='async';im.loading=n<2?'eager':'lazy';if(n<2)im.fetchPriority='high';im.style.objectPosition=it.pos||'50% 50%';im.style.objectFit='contain';t.append(im);
+      im.src=it.thumb||it.file;im.alt=it.alt||'';im.decoding='async';im.loading=n<2?'eager':'lazy';if(n<2)im.fetchPriority='high';
+      const po=it.pos||'50% 30%';im.style.objectPosition=po;im.style.setProperty('--po',po);im.style.setProperty('--z',it.zoom||1);ph.append(im);t.append(ph);
       t.onclick=()=>openLb(n,t);t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(n,t)}};
-      item.append(t,cp);item._n=n;item._d=.35+(1-c/12)*1.2;if(par)par.observe(item);tiles.push(t);row.append(item);if(io&&!instant)io.observe(item);else item.classList.add('in')});
+      item.append(t,cp);item._n=n;item._d=.35+(1-c/12)*1.2;if(par)par.observe(item);tiles[n]=t;row.append(item);if(io&&!instant)io.observe(item);else item.classList.add('in')});
     g.append(row)});
   queue();
 }
@@ -335,10 +331,10 @@ const setInert=v=>BG.forEach(e=>e&&(v?e.setAttribute('inert',''):e.removeAttribu
 function fit(el){const S=ST.getBoundingClientRect(),w=+el.dataset.w,h=+el.dataset.h;if(!w||!h)return;const k=Math.min(Math.min(S.width,1100)/w,S.height/h);el.style.width=w*k+'px';el.style.height=h*k+'px'}
 /* geometria do "voo" entre a miniatura (recorte cover) e a foto ampliada (contain) */
 function geom(el,t){
-  const ti=t.querySelector('img'),F=el.getBoundingClientRect(),T=t.getBoundingClientRect(),nw=el.naturalWidth,nh=el.naturalHeight;
+  const ti=t.querySelector('img'),ph=t.querySelector('.ph')||t,F=el.getBoundingClientRect(),T=ph.getBoundingClientRect(),nw=el.naturalWidth,nh=el.naturalHeight;
   if(!ti||!nw||!nh||!F.width||T.width<2||T.bottom<0||T.top>innerHeight)return null;
-  const s=Math.max(T.width/nw,T.height/nh),W=nw*s,H=nh*s,[px,py]=(ti.style.objectPosition||'50% 30%').split(' ').map(v=>(parseFloat(v)||50)/100),
-    Bl=T.left+(T.width-W)*px,Bt=T.top+(T.height-H)*py,k=W/F.width;
+  const z=parseFloat(ti.style.getPropertyValue('--z'))||1,s0=Math.max(T.width/nw,T.height/nh),W0=nw*s0,H0=nh*s0,[px,py]=(ti.style.objectPosition||'50% 30%').split(' ').map(v=>(parseFloat(v)||50)/100),
+    ox=T.left+T.width*px,oy=T.top+T.height*py,Bl=ox+(T.left+(T.width-W0)*px-ox)*z,Bt=oy+(T.top+(T.height-H0)*py-oy)*z,W=W0*z,H=H0*z,k=W/F.width;
   return{transform:'translate('+(Bl-F.left)+'px,'+(Bt-F.top)+'px) scale('+k+')',
     clipPath:'inset('+(T.top-Bt)/k+'px '+(Bl+W-T.right)/k+'px '+(Bt+H-T.bottom)/k+'px '+(T.left-Bl)/k+'px)'}}
 async function showLb(o={}){
@@ -362,7 +358,7 @@ async function showLb(o={}){
   if(it.thumb&&it.file!==it.thumb){const hi=new Image();hi.src=it.file;hi.decode().then(()=>{if(my===seq){el.src=it.file;[1,-1].forEach(d=>{new Image().src=P[(idx+d+n)%n].file})}}).catch(()=>{})}
   else [1,-1].forEach(d=>{new Image().src=P[(idx+d+n)%n].file});
 }
-function buildRail(){const r=$('#rail');r.replaceChildren();if(P.length<2)return;P.forEach((it,k)=>{const b=document.createElement('button'),im=new Image();b.type='button';b.setAttribute('aria-label','Ir para a foto '+(k+1));im.alt='';im.decoding='async';im.src=it.thumb||it.file;b.append(im);b.onclick=()=>go(k);r.append(b)})}
+function buildRail(){const r=$('#rail');r.replaceChildren();r.classList.toggle('many',P.length>10);if(P.length<2)return;P.forEach((it,k)=>{const b=document.createElement('button'),im=new Image();b.type='button';b.setAttribute('aria-label','Ir para a foto '+(k+1));im.alt='';im.decoding='async';im.src=it.thumb||it.file;b.append(im);b.onclick=()=>go(k);r.append(b)})}
 function go(i){if(i===idx||i<0||i>=P.length)return;const d=i>idx?1:-1;idx=i;showLb({dir:d})}
 function openLb(i,t){
   clearTimeout(tm);last=t||tiles[i]||null;idx=i;lbOpen=true;
@@ -403,7 +399,7 @@ async function boot(){
     const api=q=>fetch(CF.url+'/rest/v1/'+q,{headers:H}).then(r=>{if(!r.ok)throw 0;return r.json()}),u=p=>CF.url+'/storage/v1/object/public/portfolio/'+p;
     const[a,b]=await Promise.all([api('photos?select=*&published=eq.true&order=position.asc&limit='+MAX),api('site?select=insta&id=eq.1')]);
     if(!b.length)throw 0; /* painel ainda não salvou: usa photos.json */
-    return apply({insta:b[0].insta||'',photos:a.map(r=>({file:u(r.path),thumb:r.thumb_path?u(r.thumb_path):'',tw:r.thumb_width,w:r.width,r:+r.ratio,pos:r.pos,alt:r.alt||r.title||'',title:r.title||'',description:r.description||''}))})
+    return apply({insta:b[0].insta||'',photos:a.map(r=>({file:u(r.path),thumb:r.thumb_path?u(r.thumb_path):'',tw:r.thumb_width,w:r.width,r:+r.ratio,pos:r.pos,alt:r.alt||r.title||'',title:r.title||'',description:r.description||'',feature:!!r.feature,style:r.style||'classico',zoom:Math.min(2.5,Math.max(1,+r.zoom||1))}))})
   }catch(e){}}
   try{const r=await fetch('photos.json',{cache:'no-cache'});if(!r.ok)throw 0;apply(await r.json())}catch(e){fail()}
 }
