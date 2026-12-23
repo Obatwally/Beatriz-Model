@@ -190,224 +190,41 @@ noscript p{padding:60px 16px;text-align:center;color:var(--mute);font-size:14px}
 @media (max-width:859px){#lb.open>#lbp,#lb.open>#lbn{opacity:.5}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
-
-/* ---------- BOOK EDITORIAL 3.0 — masonry contínuo ---------- */
-/* A galeria deixa de depender de fileiras rígidas: as fotos fluem em colunas,
-   preservando proporções e eliminando grandes vazios entre imagens. */
-main.wrap{
-  max-width: min(100%, 1540px);
-  padding-inline: clamp(16px, 3.2vw, 48px);
+/* ---------- BEATRIZ BOOK V5: art direction com grid estável ---------- */
+:root{--gap:clamp(9px,1.15vw,16px)}
+main.wrap{max-width:1460px;padding-inline:clamp(18px,4vw,58px)}
+#gal{gap:clamp(34px,5.2vw,72px)}
+#gal .row{--u:min(.32vw,4px);gap:clamp(9px,1.15vw,16px);align-items:start}
+#gal .row.m{--u: min(.65vw,5px);gap:clamp(7px,1.8vw,12px)}
+#gal .item{min-width:0}
+#gal .tile{clip-path:none!important;box-shadow:0 12px 34px -30px rgba(0,0,0,.55);background:var(--off)}
+#gal .tile::after{inset:10px;border-color:rgba(255,255,255,.68)}
+#gal .tile img{object-fit:cover}
+#gal .cap{margin-top:9px;padding-top:8px;gap:10px}
+#gal .cap .no{font-size:14px;letter-spacing:.2em}
+#gal .cap .tt{font-size:9px;letter-spacing:.16em}
+#gal .item.ft .tile{box-shadow:0 18px 42px -34px rgba(0,0,0,.6)}
+#gal .item.ft .cap{border-top-color:rgba(114,47,64,.5)}
+@media(min-width:1200px){
+  main.wrap{max-width:1540px}
+  #gal{gap:clamp(42px,5.5vw,78px)}
+  #gal .row{gap:clamp(12px,1.35vw,19px)}
 }
-#gal{
-  display:block;
-  column-count:3;
-  column-gap:clamp(12px,1.25vw,20px);
-  column-fill:balance;
-  gap:0;
-  width:100%;
+@media(max-width:859px){
+  main.wrap{padding-inline:clamp(14px,3vw,24px)}
+  #gal{gap:clamp(26px,5vw,42px)}
+  #gal .row.m{gap:clamp(8px,2vw,12px)}
+  #gal .row.m .item{margin-top:calc(var(--o,0)*var(--u))}
 }
-#gal .row{display:contents}
-#gal .row.m{display:contents}
-#gal .item{
-  display:inline-block;
-  vertical-align:top;
-  width:100%;
-  margin:0 0 clamp(12px,1.25vw,20px)!important;
-  break-inside:avoid;
-  -webkit-column-break-inside:avoid;
-  page-break-inside:avoid;
-  opacity:1;
-  transform:none;
-}
-#gal .tile{
-  width:100%;
-  overflow:hidden;
-  background:var(--off);
-  box-shadow:0 8px 28px -24px rgba(41,37,37,.42);
-  clip-path:none!important;
-  border-radius:1px;
-}
-#gal .tile::after{inset:10px;opacity:0}
-#gal .item.st-c .tile{outline:none;outline-offset:0}
-#gal .item.st-m .tile{padding:clamp(7px,1vw,12px)}
-#gal .cap{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:8px;
-  margin-top:7px;
-  padding-top:6px;
-  border-top:1px solid rgba(114,47,64,.20);
-}
-#gal .cap .no{
-  font-size:13px;
-  letter-spacing:.2em;
-}
-#gal .cap .tt{
-  font-size:9px;
-  letter-spacing:.15em;
-}
-#gal .item.ft .cap .no{font-size:15px}
-#gal .item:hover .tile{box-shadow:0 14px 34px -25px rgba(41,37,37,.45)}
-#gal .tile img{display:block;width:100%;height:100%;object-fit:cover}
-@media (min-width:1500px){
-  #gal{column-count:4;column-gap:18px}
-}
-@media (max-width:900px){
-  main.wrap{padding-inline:clamp(14px,3vw,26px)}
-  #gal{column-count:2;column-gap:12px}
-  #gal .item{margin-bottom:12px!important}
-}
-@media (max-width:520px){
+@media(max-width:520px){
   main.wrap{padding-inline:12px}
-  #gal{column-count:2;column-gap:8px}
-  #gal .item{margin-bottom:9px!important}
-  #gal .cap{margin-top:5px;padding-top:4px}
+  #gal{gap:25px}
+  #gal .row.m{gap:8px}
+  #gal .cap{margin-top:6px;padding-top:5px}
   #gal .cap .no{font-size:11px}
   #gal .cap .tt{font-size:8px;letter-spacing:.1em}
 }
-@media (prefers-reduced-motion:reduce){
-  #gal .item,#gal .tile,#gal .tile img{transition:none!important}
-}
-
-
-/* ---------- BEATRIZ BOOK / ART DIRECTION 04 ---------- */
-/* Editorial collage: deliberate scale changes, staggered alignment and controlled negative space. */
-main.wrap{
-  max-width:1540px;
-  padding-inline:clamp(20px,4.2vw,64px);
-}
-#gal{
-  display:grid!important;
-  grid-template-columns:repeat(12,minmax(0,1fr));
-  grid-auto-rows:auto;
-  grid-auto-flow:row;
-  align-items:start;
-  column-gap:clamp(12px,1.8vw,26px);
-  row-gap:clamp(42px,6.4vw,92px);
-  column-count:initial!important;
-  width:100%;
-  padding-bottom:clamp(48px,8vw,110px);
-}
-#gal .row,#gal .row.m{display:contents!important}
-#gal .item{
-  display:block;
-  width:100%;
-  min-width:0;
-  margin:0!important;
-  opacity:1;
-  transform:none;
-  break-inside:initial;
-}
-#gal .tile{
-  width:100%;
-  overflow:hidden;
-  background:var(--off);
-  border-radius:0;
-  box-shadow:none;
-  clip-path:none!important;
-  outline:none;
-  transition:transform .9s var(--ease),filter .7s var(--ease);
-}
-#gal .item:nth-child(odd) .tile{clip-path:none!important}
-#gal .item .tile::after{inset:10px;border:1px solid rgba(255,255,255,.75);opacity:.0}
-#gal .item .tile::before{opacity:0}
-#gal .tile img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity 1s var(--ease);
-}
-#gal .item:hover .tile{transform:translateY(-4px);box-shadow:none}
-#gal .item:hover .tile img{transform:scale(1.025)}
-#gal .cap{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  margin-top:10px;
-  padding-top:7px;
-  border-top:1px solid rgba(114,47,64,.42);
-  gap:8px;
-}
-#gal .cap .no{font-size:12px;letter-spacing:.22em}
-#gal .cap .tt{font-size:9px;letter-spacing:.16em}
-
-/* Each pair is art-directed as a magazine spread, with a clear lead image and counterpoint. */
-#gal .item:nth-child(1){grid-column:2 / span 6;grid-row:1;margin-top:0!important}
-#gal .item:nth-child(2){grid-column:9 / span 3;grid-row:1;margin-top:clamp(80px,10vw,150px)!important}
-#gal .item:nth-child(3){grid-column:1 / span 4;grid-row:2;margin-top:clamp(24px,4vw,58px)!important}
-#gal .item:nth-child(4){grid-column:6 / span 6;grid-row:2;margin-top:0!important}
-#gal .item:nth-child(5){grid-column:2 / span 5;grid-row:3;margin-top:0!important}
-#gal .item:nth-child(6){grid-column:9 / span 3;grid-row:3;margin-top:clamp(70px,8vw,120px)!important}
-#gal .item:nth-child(7){grid-column:1 / span 3;grid-row:4;margin-top:clamp(60px,7vw,100px)!important}
-#gal .item:nth-child(8){grid-column:5 / span 7;grid-row:4;margin-top:0!important}
-#gal .item:nth-child(9){grid-column:2 / span 4;grid-row:5;margin-top:0!important}
-#gal .item:nth-child(10){grid-column:8 / span 5;grid-row:5;margin-top:clamp(45px,6vw,86px)!important}
-#gal .item:nth-child(11){grid-column:1 / span 6;grid-row:6;margin-top:clamp(30px,4vw,58px)!important}
-#gal .item:nth-child(12){grid-column:8 / span 4;grid-row:6;margin-top:0!important}
-#gal .item:nth-child(13){grid-column:2 / span 3;grid-row:7;margin-top:clamp(75px,9vw,130px)!important}
-#gal .item:nth-child(14){grid-column:6 / span 6;grid-row:7;margin-top:0!important}
-#gal .item:nth-child(15){grid-column:4 / span 6;grid-row:8;margin-top:0!important}
-
-/* Editorial scale comes from placement and image proportions, not decorative frames. */
-#gal .item:nth-child(1) .tile{max-width:100%}
-#gal .item:nth-child(2) .tile,
-#gal .item:nth-child(6) .tile,
-#gal .item:nth-child(13) .tile{max-width:100%}
-#gal .item:nth-child(15){margin-top:clamp(12px,2vw,28px)!important}
-@media (min-width:1500px){
-  main.wrap{max-width:1640px}
-  #gal{column-gap:30px;row-gap:110px}
-}
-@media (max-width:859px){
-  main.wrap{padding-inline:18px}
-  #gal{
-    grid-template-columns:repeat(6,minmax(0,1fr));
-    column-gap:12px;
-    row-gap:42px;
-  }
-  #gal .item:nth-child(1){grid-column:1 / span 4;grid-row:1;margin-top:0!important}
-  #gal .item:nth-child(2){grid-column:5 / span 2;grid-row:1;margin-top:65px!important}
-  #gal .item:nth-child(3){grid-column:1 / span 3;grid-row:2;margin-top:20px!important}
-  #gal .item:nth-child(4){grid-column:4 / span 3;grid-row:2;margin-top:0!important}
-  #gal .item:nth-child(5){grid-column:1 / span 4;grid-row:3;margin-top:0!important}
-  #gal .item:nth-child(6){grid-column:5 / span 2;grid-row:3;margin-top:58px!important}
-  #gal .item:nth-child(7){grid-column:1 / span 2;grid-row:4;margin-top:45px!important}
-  #gal .item:nth-child(8){grid-column:3 / span 4;grid-row:4;margin-top:0!important}
-  #gal .item:nth-child(9){grid-column:1 / span 3;grid-row:5;margin-top:0!important}
-  #gal .item:nth-child(10){grid-column:4 / span 3;grid-row:5;margin-top:34px!important}
-  #gal .item:nth-child(11){grid-column:1 / span 4;grid-row:6;margin-top:20px!important}
-  #gal .item:nth-child(12){grid-column:5 / span 2;grid-row:6;margin-top:0!important}
-  #gal .item:nth-child(13){grid-column:1 / span 2;grid-row:7;margin-top:50px!important}
-  #gal .item:nth-child(14){grid-column:3 / span 4;grid-row:7;margin-top:0!important}
-  #gal .item:nth-child(15){grid-column:2 / span 4;grid-row:8;margin-top:0!important}
-}
-@media (max-width:520px){
-  main.wrap{padding-inline:12px}
-  #gal{column-gap:8px;row-gap:30px}
-  #gal .cap{margin-top:6px;padding-top:5px}
-  #gal .cap .no{font-size:10px}
-  #gal .cap .tt{font-size:7px;letter-spacing:.1em}
-  #gal .item:nth-child(1){grid-column:1 / span 4}
-  #gal .item:nth-child(2){grid-column:5 / span 2;margin-top:42px!important}
-  #gal .item:nth-child(3){grid-column:1 / span 3}
-  #gal .item:nth-child(4){grid-column:4 / span 3}
-  #gal .item:nth-child(5){grid-column:1 / span 4}
-  #gal .item:nth-child(6){grid-column:5 / span 2;margin-top:36px!important}
-  #gal .item:nth-child(7){grid-column:1 / span 2;margin-top:30px!important}
-  #gal .item:nth-child(8){grid-column:3 / span 4}
-  #gal .item:nth-child(9){grid-column:1 / span 3}
-  #gal .item:nth-child(10){grid-column:4 / span 3;margin-top:24px!important}
-  #gal .item:nth-child(11){grid-column:1 / span 4}
-  #gal .item:nth-child(12){grid-column:5 / span 2}
-  #gal .item:nth-child(13){grid-column:1 / span 2;margin-top:35px!important}
-  #gal .item:nth-child(14){grid-column:3 / span 4}
-  #gal .item:nth-child(15){grid-column:2 / span 4}
-}
-@media (prefers-reduced-motion:reduce){
-  #gal .item,#gal .tile,#gal .tile img{transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){#gal .item,#gal .tile,#gal .tile img{transition:none!important}}
 
 </style>
 </head>
@@ -493,29 +310,54 @@ function composeDesktop(L){
     const a=L[i];
     if(a.f){
       if(a.o==='H'){rows.push([[i,SP.F.H,2,0]]);i++}
-      else{const b=L[i+1];
-        if(!b){rows.push([[i,SP.F.V,4,0]]);i++}
-        else{const bs=b.f?(b.o==='H'?6:5):SP.M[b.o];
-          rows.push(k%2===0?[[i,SP.F.V,1,4],[i+1,bs,7,4]]:[[i,SP.F.V,bs>5?1:2,4],[i+1,bs,13-bs,4]]);i+=2}}
-      k++;continue}
+      else{
+        const b=L[i+1];
+        if(!b){rows.push([[i,SP.F.V,7,0]]);i++}
+        else{
+          /* spread de destaque: uma imagem protagonista + uma imagem de contraponto */
+          rows.push(k%2===0
+            ? [[i,7,1,0],[i+1,4,9,7]]
+            : [[i,4,2,6],[i+1,7,6,0]]);
+          i+=2;
+        }
+      }
+      k++;continue;
+    }
     let run=0;while(i+run<n&&!L[i+run].f&&run<4)run++;
-    let g=Math.min(k%2===0?3:2,run);if(run>1&&run-g===1)g=g===3?2:3;g=Math.min(g,run);
+    let g=Math.min(k%2===0?3:2,run);
+    if(run>1&&run-g===1)g=g===3?2:3;
+    g=Math.min(g,run);
     const G=L.slice(i,i+g),v=k%3,inset=k%2===1;
     let roles,off;
-    if(g===3){roles=[['S','L','S'],['L','S','M'],['M','S','L']][v];off=[[3,0,4],[0,3,2],[2,4,0]][v]}
-    else if(g===2){roles=k%2===0?['L','S']:['S','L'];off=k%2===0?[0,4]:[3,0]}
-    else{roles=['L'];off=[0]}
-    const sp=fitSp(G.map((p,j)=>SP[roles[j]][p.o]),inset&&g>1?10:12),st=spread(sp,inset&&g>1?2:1,inset&&g>1?11:12);
-    rows.push(G.map((p,j)=>[i+j,sp[j],st[j],off[j]]));i+=g;k++}
-  return rows}
+    if(g===3){
+      roles=[['S','L','S'],['L','S','M'],['M','S','L']][v];
+      off=[[3,0,5],[0,4,2],[2,5,0]][v];
+    }else if(g===2){
+      roles=k%2===0?['L','S']:['S','L'];
+      off=k%2===0?[0,5]:[4,0];
+    }else{roles=['L'];off=[0]}
+    const sp=fitSp(G.map((p,j)=>SP[roles[j]][p.o]),inset&&g>1?10:12);
+    const st=spread(sp,inset&&g>1?2:1,inset&&g>1?11:12);
+    rows.push(G.map((p,j)=>[i+j,sp[j],st[j],off[j]]));
+    i+=g;k++;
+  }
+  return rows;
+}
 function composeMobile(L){
   const n=L.length,rows=[];let i=0,k=0,pair=false;
-  while(i<n){const a=L[i],b=L[i+1];
-    if(i===0||a.f||a.o==='H'){rows.push([[i,6,1,0]]);i++;pair=false}
-    else if(b&&!b.f&&b.o==='V'&&!pair){rows.push([[i,3,1,0],[i+1,3,4,14]]);i+=2;pair=true}
-    else{rows.push([[i,4,k%2===0?1:3,0]]);i++;pair=false}
-    k++}
-  return rows}
+  while(i<n){
+    const a=L[i],b=L[i+1];
+    if(i===0||a.f||a.o==='H'){
+      rows.push([[i,6,1,0]]);i++;pair=false;
+    }else if(b&&!b.f&&b.o==='V'&&!pair){
+      rows.push([[i,3,1,0],[i+1,3,4,5]]);i+=2;pair=true;
+    }else{
+      rows.push([[i,4,k%2===0?1:3,0]]);i++;pair=false;
+    }
+    k++;
+  }
+  return rows;
+}
 /* se a Beatriz não marcou nenhum destaque, o book abre com a 1ª foto grande e retoma o ritmo no meio e perto do fim; se marcou, vale exatamente a escolha dela */
 const compose=(m)=>{const n=P.length,any=P.some(p=>p.feature),auto=[0,6,12].filter(x=>x<n&&(x===0||n>=x+3));
   const L=P.map((p,i)=>({o:Math.min(2,Math.max(.6,+p.r||1.5))<1?'H':'V',f:any?!!p.feature:auto.includes(i)}));return m?composeMobile(L):composeDesktop(L)};
