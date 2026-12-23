@@ -193,10 +193,10 @@ noscript p{padding:60px 16px;text-align:center;color:var(--mute);font-size:14px}
 /* ---------- BOOK EDITORIAL — refinamento da composição da galeria ---------- */
 /* Mantém o compositor e os metadados do painel; aproxima as fileiras e cria continuidade. */
 :root{--gap:clamp(8px,1.15vw,16px)}
-#gal{gap:clamp(26px,4.2vw,58px)}
-#gal .row{--u:min(.48vw,6px);column-gap:var(--gap);row-gap:var(--gap)}
-#gal .row.m{--u:min(.7vw,5px);column-gap:clamp(7px,1.8vw,12px);row-gap:8px}
-#gal .item{margin-top:calc(var(--o,0)*var(--u))}
+#gal{gap:clamp(14px,1.8vw,24px)}
+#gal .row{--u:min(.22vw,3px);column-gap:clamp(5px,.65vw,9px);row-gap:clamp(5px,.65vw,9px)}
+#gal .row.m{--u:min(.3vw,3px);column-gap:clamp(5px,1vw,8px);row-gap:6px}
+#gal .item{margin-top:calc(var(--o,0)*var(--u))!important}
 #gal .tile{box-shadow:0 0 0 1px rgba(41,37,37,.055),0 22px 42px -38px rgba(41,37,37,.38);background:#F6F3F0}
 #gal .cap{margin-top:9px;padding-top:8px;gap:10px}
 #gal .cap .no{font-size:15px}
@@ -204,16 +204,16 @@ noscript p{padding:60px 16px;text-align:center;color:var(--mute);font-size:14px}
 /* fileiras com menos interrupção: a legenda acompanha a imagem sem criar outro bloco visual */
 #gal .row+.row{margin-top:0}
 @media (min-width:1100px){
-  #gal{gap:clamp(34px,4vw,54px)}
-  #gal .row{column-gap:clamp(10px,1.25vw,18px)}
+  #gal{gap:clamp(16px,1.8vw,24px)}
+  #gal .row{column-gap:clamp(5px,.65vw,9px)}
 }
 @media (max-width:859px){
-  #gal{gap:clamp(22px,5vw,34px)}
+  #gal{gap:clamp(14px,3vw,22px)}
   #gal .row.m{column-gap:clamp(7px,2vw,12px);row-gap:7px}
   #gal .cap{margin-top:7px;padding-top:7px}
 }
 @media (max-width:520px){
-  #gal{gap:22px}
+  #gal{gap:14px}
   #gal .row.m{column-gap:7px}
   #gal .cap .tt{letter-spacing:.12em}
 }
@@ -308,14 +308,14 @@ function composeDesktop(L){
       else{const b=L[i+1];
         if(!b){rows.push([[i,SP.F.V,4,0]]);i++}
         else{const bs=b.f?(b.o==='H'?6:5):SP.M[b.o];
-          rows.push(k%2===0?[[i,SP.F.V,1,0],[i+1,bs,13-bs,16]]:[[i,SP.F.V,bs>5?1:2,14],[i+1,bs,13-bs,0]]);i+=2}}
+          rows.push(k%2===0?[[i,SP.F.V,1,4],[i+1,bs,7,4]]:[[i,SP.F.V,bs>5?1:2,4],[i+1,bs,13-bs,4]]);i+=2}}
       k++;continue}
     let run=0;while(i+run<n&&!L[i+run].f&&run<4)run++;
     let g=Math.min(k%2===0?3:2,run);if(run>1&&run-g===1)g=g===3?2:3;g=Math.min(g,run);
     const G=L.slice(i,i+g),v=k%3,inset=k%2===1;
     let roles,off;
-    if(g===3){roles=[['S','L','S'],['L','S','M'],['M','S','L']][v];off=[[10,0,18],[0,16,6],[8,20,0]][v]}
-    else if(g===2){roles=k%2===0?['L','S']:['S','L'];off=k%2===0?[0,18]:[14,0]}
+    if(g===3){roles=[['S','L','S'],['L','S','M'],['M','S','L']][v];off=[[3,0,4],[0,3,2],[2,4,0]][v]}
+    else if(g===2){roles=k%2===0?['L','S']:['S','L'];off=k%2===0?[0,4]:[3,0]}
     else{roles=['L'];off=[0]}
     const sp=fitSp(G.map((p,j)=>SP[roles[j]][p.o]),inset&&g>1?10:12),st=spread(sp,inset&&g>1?2:1,inset&&g>1?11:12);
     rows.push(G.map((p,j)=>[i+j,sp[j],st[j],off[j]]));i+=g;k++}
