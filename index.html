@@ -190,32 +190,81 @@ noscript p{padding:60px 16px;text-align:center;color:var(--mute);font-size:14px}
 @media (max-width:859px){#lb.open>#lbp,#lb.open>#lbn{opacity:.5}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
-/* ---------- BOOK EDITORIAL — refinamento da composição da galeria ---------- */
-/* Mantém o compositor e os metadados do painel; aproxima as fileiras e cria continuidade. */
-:root{--gap:clamp(8px,1.15vw,16px)}
-#gal{gap:clamp(14px,1.8vw,24px)}
-#gal .row{--u:min(.22vw,3px);column-gap:clamp(5px,.65vw,9px);row-gap:clamp(5px,.65vw,9px)}
-#gal .row.m{--u:min(.3vw,3px);column-gap:clamp(5px,1vw,8px);row-gap:6px}
-#gal .item{margin-top:calc(var(--o,0)*var(--u))!important}
-#gal .tile{box-shadow:0 0 0 1px rgba(41,37,37,.055),0 22px 42px -38px rgba(41,37,37,.38);background:#F6F3F0}
-#gal .cap{margin-top:9px;padding-top:8px;gap:10px}
-#gal .cap .no{font-size:15px}
-#gal .cap .tt{font-size:10px;letter-spacing:.18em}
-/* fileiras com menos interrupção: a legenda acompanha a imagem sem criar outro bloco visual */
-#gal .row+.row{margin-top:0}
-@media (min-width:1100px){
-  #gal{gap:clamp(16px,1.8vw,24px)}
-  #gal .row{column-gap:clamp(5px,.65vw,9px)}
+
+/* ---------- BOOK EDITORIAL 3.0 — masonry contínuo ---------- */
+/* A galeria deixa de depender de fileiras rígidas: as fotos fluem em colunas,
+   preservando proporções e eliminando grandes vazios entre imagens. */
+main.wrap{
+  max-width: min(100%, 1540px);
+  padding-inline: clamp(16px, 3.2vw, 48px);
 }
-@media (max-width:859px){
-  #gal{gap:clamp(14px,3vw,22px)}
-  #gal .row.m{column-gap:clamp(7px,2vw,12px);row-gap:7px}
-  #gal .cap{margin-top:7px;padding-top:7px}
+#gal{
+  display:block;
+  column-count:3;
+  column-gap:clamp(12px,1.25vw,20px);
+  column-fill:balance;
+  gap:0;
+  width:100%;
+}
+#gal .row{display:contents}
+#gal .row.m{display:contents}
+#gal .item{
+  display:inline-block;
+  vertical-align:top;
+  width:100%;
+  margin:0 0 clamp(12px,1.25vw,20px)!important;
+  break-inside:avoid;
+  -webkit-column-break-inside:avoid;
+  page-break-inside:avoid;
+  opacity:1;
+  transform:none;
+}
+#gal .tile{
+  width:100%;
+  overflow:hidden;
+  background:var(--off);
+  box-shadow:0 8px 28px -24px rgba(41,37,37,.42);
+  clip-path:none!important;
+  border-radius:1px;
+}
+#gal .tile::after{inset:10px;opacity:0}
+#gal .item.st-c .tile{outline:none;outline-offset:0}
+#gal .item.st-m .tile{padding:clamp(7px,1vw,12px)}
+#gal .cap{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:7px;
+  padding-top:6px;
+  border-top:1px solid rgba(114,47,64,.20);
+}
+#gal .cap .no{
+  font-size:13px;
+  letter-spacing:.2em;
+}
+#gal .cap .tt{
+  font-size:9px;
+  letter-spacing:.15em;
+}
+#gal .item.ft .cap .no{font-size:15px}
+#gal .item:hover .tile{box-shadow:0 14px 34px -25px rgba(41,37,37,.45)}
+#gal .tile img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:1500px){
+  #gal{column-count:4;column-gap:18px}
+}
+@media (max-width:900px){
+  main.wrap{padding-inline:clamp(14px,3vw,26px)}
+  #gal{column-count:2;column-gap:12px}
+  #gal .item{margin-bottom:12px!important}
 }
 @media (max-width:520px){
-  #gal{gap:14px}
-  #gal .row.m{column-gap:7px}
-  #gal .cap .tt{letter-spacing:.12em}
+  main.wrap{padding-inline:12px}
+  #gal{column-count:2;column-gap:8px}
+  #gal .item{margin-bottom:9px!important}
+  #gal .cap{margin-top:5px;padding-top:4px}
+  #gal .cap .no{font-size:11px}
+  #gal .cap .tt{font-size:8px;letter-spacing:.1em}
 }
 @media (prefers-reduced-motion:reduce){
   #gal .item,#gal .tile,#gal .tile img{transition:none!important}
