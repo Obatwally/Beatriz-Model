@@ -480,5 +480,34 @@ if(new URLSearchParams(location.search).has('preview')){
   parent.postMessage({type:'ready'},location.origin)
 }else boot();
 </script>
+<!-- proteção das fotos (visitantes) -->
+<style>
+img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#gal,#lb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#copy{position:fixed;z-index:9999;max-width:260px;padding:10px 12px;border-radius:5px;background:#1b1b1d;color:#eee;font:13px/1.6 sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.45);pointer-events:none;opacity:0;visibility:hidden;transition:.25s}
+#copy.on{opacity:1;visibility:visible}
+</style>
+<div id="copy" role="status"></div>
+<script>
+(()=>{
+  const box=document.getElementById('copy');
+  box.textContent='Esta foto é Copyright © '+new Date().getFullYear()+' Beatriz. Todos os direitos reservados.';
+  const foto=e=>e.target.closest&&e.target.closest('img,#gal .tile,#lb');
+  let some,segura;
+  function avisa(x,y){
+    box.style.left=Math.max(8,Math.min(x,innerWidth-box.offsetWidth-8))+'px';
+    box.style.top=Math.max(8,Math.min(y,innerHeight-box.offsetHeight-8))+'px';
+    box.classList.add('on');clearTimeout(some);some=setTimeout(()=>box.classList.remove('on'),2200);
+  }
+  /* botão direito no PC e toque longo no Android */
+  addEventListener('contextmenu',e=>{if(foto(e)){e.preventDefault();avisa(e.clientX,e.clientY)}},true);
+  /* arrastar a foto para fora */
+  addEventListener('dragstart',e=>{if(foto(e))e.preventDefault()},true);
+  /* toque longo no iPhone */
+  const solta=()=>clearTimeout(segura);
+  addEventListener('touchstart',e=>{solta();if(e.touches.length===1&&foto(e)){const t=e.touches[0],x=t.clientX,y=t.clientY;segura=setTimeout(()=>avisa(x,y),500)}},{capture:true,passive:true});
+  ['touchend','touchcancel','touchmove'].forEach(n=>addEventListener(n,solta,{capture:true,passive:true}));
+})();
+</script>
 </body>
 </html>
