@@ -636,5 +636,44 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
   ['touchend','touchcancel','touchmove'].forEach(n=>addEventListener(n,solta,{capture:true,passive:true}));
 })();
 </script>
+<!-- zoom no visualizador -->
+<style>
+#lbz{top:calc(env(safe-area-inset-top,0px) + 4px);right:calc(env(safe-area-inset-right,0px) + 60px)}
+#lbh{padding-right:calc(124px + env(safe-area-inset-right,0px))}
+#lbz[aria-pressed=true] .mais{display:none}
+#lbs.z{overflow:hidden;touch-action:none}
+#lbs.z img{cursor:grab;transform-origin:50% 50%;scale:2.5}
+#lbs.z img:active{cursor:grabbing}
+@media (orientation:landscape) and (max-height:500px){#lbz{top:env(safe-area-inset-top,0px)}}
+</style>
+<script>
+(()=>{
+  const b=document.createElement('button');
+  b.type='button';b.id='lbz';b.setAttribute('aria-label','Zoom');b.setAttribute('aria-pressed','false');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/><path class="mais" d="M10.5 7.5v6"/></svg>';
+  $('#lbx').after(b);
+  let on=false,x=0,y=0,p=null;
+  const img=()=>ST.lastElementChild;
+  function zoom(v){
+    on=v&&!!img()&&img().tagName==='IMG';x=y=0;p=null;
+    ST.classList.toggle('z',on);b.setAttribute('aria-pressed',on);
+    ST.querySelectorAll('img').forEach(i=>i.style.translate='');
+  }
+  b.onclick=()=>zoom(!on);
+  ST.addEventListener('pointerdown',e=>{if(!on)return;p={x:e.clientX-x,y:e.clientY-y};ST.setPointerCapture(e.pointerId)});
+  ST.addEventListener('pointermove',e=>{
+    if(!on||!p)return;const i=img(),mx=Math.max(0,(i.offsetWidth*2.5-ST.clientWidth)/2),my=Math.max(0,(i.offsetHeight*2.5-ST.clientHeight)/2);
+    x=Math.max(-mx,Math.min(mx,e.clientX-p.x));y=Math.max(-my,Math.min(my,e.clientY-p.y));i.style.translate=x+'px '+y+'px';
+  });
+  ['pointerup','pointercancel'].forEach(t=>ST.addEventListener(t,()=>p=null));
+  /* com zoom, tocar ou arrastar não troca de foto */
+  ST.addEventListener('click',e=>{if(on)e.stopPropagation()},true);
+  ST.addEventListener('touchend',e=>{if(on)e.stopPropagation()});
+  /* volta ao normal ao trocar de foto, fechar ou girar a tela */
+  new MutationObserver(()=>zoom(false)).observe(ST,{childList:true});
+  addEventListener('popstate',()=>zoom(false),true);
+  addEventListener('resize',()=>zoom(false));
+})();
+</script>
 </body>
 </html>
