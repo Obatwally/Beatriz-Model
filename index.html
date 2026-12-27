@@ -9,6 +9,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="only light"><meta name="theme-color" content="#FFFFFF">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(localStorage.getItem('bm-theme')==='dark'&&!new URLSearchParams(location.search).has('preview')){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="color-scheme"]').content='dark';document.querySelector('meta[name="theme-color"]').content='#171514'}}catch(e){}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23722F40'/%3E%3Ctext x='16' y='23.5' font-family='Georgia,serif' font-style='italic' font-size='23' text-anchor='middle' fill='%23FFFFFF'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,6 +235,30 @@ footer .frow .top{grid-column:3}
   .fc span{display:block}.fc .sep{display:none}
   .sign{justify-content:flex-start;text-align:left;letter-spacing:.28em;margin-top:24px}
 }
+
+/* ---------- seletor de tema ---------- */
+.nv{display:flex;align-items:center;gap:inherit}
+.tm{display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer;color:var(--wine);-webkit-tap-highlight-color:transparent}
+.tm span{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--wine);border-radius:50%;transition:background .3s,color .3s}
+.tm svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.tm:hover span,.tm:focus-visible span{background:var(--wine);color:#fff}
+.tm .sun,[data-theme=dark] .tm .moon{display:none}[data-theme=dark] .tm .sun{display:block}
+@media (max-width:520px){.bnav,.nv{gap:4px}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+/* ---------- modo escuro (fotos sem filtro) ---------- */
+:root[data-theme=dark]{color-scheme:dark;--paper:#171514;--off:#211C19;--ink:#F0EAE3;--wine:#A65B70;--mute:#BEB4AD;--hair:rgba(240,234,227,.14)}
+html[data-theme=dark]{background:#171514}
+[data-theme=dark] .bg{background:radial-gradient(56vmax 56vmax at 96% 104%,rgba(166,91,112,.09),transparent),linear-gradient(160deg,#171514 40%,#1C1917 70%,#211C19)}
+[data-theme=dark] .bg .w1{background:radial-gradient(closest-side,rgba(166,91,112,.10),rgba(166,91,112,.04) 52%,transparent)}
+[data-theme=dark] .bg .o1{background:radial-gradient(closest-side,rgba(33,28,25,.95),rgba(33,28,25,.5) 55%,transparent)}
+[data-theme=dark] .bg .lt{background:radial-gradient(closest-side,rgba(240,234,227,.035),transparent)}
+[data-theme=dark] .scrolled .bar{background:rgba(23,21,20,.9)}
+[data-theme=dark] .ig .ico{border-color:rgba(240,234,227,.28)}
+[data-theme=dark] .ig:hover .ico,[data-theme=dark] .ig:focus-visible .ico{border-color:var(--wine)}
+[data-theme=dark] footer{background:linear-gradient(to bottom,rgba(33,28,25,.55),rgba(33,28,25,.92) 38%)}
+[data-theme=dark] .sign{color:var(--wine)}
+[data-theme=dark] #lb::before{background:radial-gradient(70vmax 50vmax at 50% 0%,#211C19,transparent 70%),rgba(23,21,20,.985)}
+[data-theme=dark] #lbs img{box-shadow:0 36px 70px -40px rgba(0,0,0,.8)}
 </style>
 </head>
 <body id="top">
@@ -243,7 +268,7 @@ footer .frow .top{grid-column:3}
   <div class="bar"><div class="wrap bw">
     <a class="brand" href="#top" aria-label="Beatriz — voltar ao topo"><span class="mono" aria-hidden="true">B</span><span class="wm sc">Beatriz</span></a>
     <span class="bn sc" id="bnum" aria-hidden="true"></span>
-    <nav class="bnav sc" aria-label="Principal"><a class="nl" id="nbook" href="#book">Book</a><a class="ig sm igl" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" hidden aria-label="Instagram da Beatriz (abre em nova aba)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="hd"></span></a></nav>
+    <nav class="bnav" aria-label="Principal"><span class="nv sc"><a class="nl" id="nbook" href="#book">Book</a><a class="ig sm igl" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" hidden aria-label="Instagram da Beatriz (abre em nova aba)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="hd"></span></a></span><button class="tm" id="tm" type="button" aria-label="Ativar modo escuro"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></span></button></nav>
   </div></div>
   <div class="wrap hero">
     <p class="eyebrow up" style="--d:.05s">Modelo<i></i></p>
@@ -276,6 +301,19 @@ footer .frow .top{grid-column:3}
   <button type="button" id="lbn" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
   <div id="meta"><div id="cap"></div><div id="cnt" aria-live="polite"></div><div id="rail" role="group" aria-label="Todas as fotos"></div></div>
 </div>
+<script>
+(()=>{
+  const h=document.documentElement,b=document.getElementById('tm');
+  const set=d=>{h.dataset.theme=d?'dark':'light';
+    document.querySelector('meta[name="color-scheme"]').content=d?'dark':'only light';
+    document.querySelector('meta[name="theme-color"]').content=d?'#171514':'#FFFFFF';
+    b.setAttribute('aria-label',d?'Ativar modo claro':'Ativar modo escuro')};
+  set(h.dataset.theme==='dark');
+  b.onclick=()=>{const d=h.dataset.theme!=='dark';
+    try{localStorage.setItem('bm-theme',d?'dark':'light')}catch(e){}
+    if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(()=>set(d));else set(d)};
+})();
+</script>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
