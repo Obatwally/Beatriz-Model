@@ -289,6 +289,23 @@ html #lb#lb::before{background:radial-gradient(80vmax 60vmax at 50% 30%,#211C19,
 #lbh{height:48px}#lbx{top:env(safe-area-inset-top,0px)}
 #lbs{padding:6px 48px}#meta{justify-content:center;min-height:0;padding:8px}#cap{max-height:45vh;max-width:100%}
 #lb>#lbn{right:calc(max(180px,30%) + env(safe-area-inset-right,0px))}}
+/* ---------- refinamento final do visualizador ---------- */
+/* 1. ambientação: a própria foto, desfocada e escurecida */
+#lb.open #lbbg{opacity:1}
+#lbbg i{opacity:0;filter:blur(48px) saturate(.55) brightness(.75);transition:opacity .6s ease}
+#lbbg i.on{opacity:.3}
+#lbbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(23,21,20,.04),rgba(23,21,20,.8) 85%)}
+/* 2. legendas editoriais */
+#cap{max-width:min(88vw,52ch);font-weight:300;line-height:1.7;letter-spacing:.035em;color:#B5ABA4}
+#cap b{font-weight:400;line-height:1.2;color:#F0EAE3;margin-bottom:6px;text-wrap:balance}
+/* 3. miniaturas */
+#rail button,#rail.many button{opacity:.42;transition:opacity .3s ease,transform .3s var(--ease),box-shadow .3s ease}
+#rail button:hover{opacity:.8;transform:translateY(-2px)}
+#rail button[aria-current=true]{opacity:1;box-shadow:0 0 0 1px #171514,0 0 0 2px rgba(166,91,112,.9)}
+@media (hover:none){#rail button:hover{transform:none}#rail button:not([aria-current=true]):hover{opacity:.42}}
+#rail button:active,#rail button[aria-current=true]:active{opacity:.85;transform:scale(.93);transition-duration:.1s}
+/* 4. transição entre fotos */
+#lbs img{transition:opacity .32s ease,transform .4s var(--ease)}
 </style>
 </head>
 <body id="top">
@@ -325,7 +342,7 @@ html #lb#lb::before{background:radial-gradient(80vmax 60vmax at 50% 30%,#211C19,
   </div>
 </footer>
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Visualizador de fotos">
-  <div id="lbbg" aria-hidden="true"><i></i></div>
+  <div id="lbbg" aria-hidden="true"><i></i><i></i></div>
   <div id="lbh"><span>BEATRIZ — BOOK</span><span id="cnt" aria-live="polite"></span></div>
   <button type="button" id="lbx" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <button type="button" id="lbp" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
@@ -506,9 +523,9 @@ async function showLb(o={}){
   const my=++seq,it=P[idx],n=P.length,el=new Image();
   el.alt=it.alt||'';el.draggable=false;el.decoding='async';el.src=it.thumb||it.file;
   const meta=()=>{[...$('#rail').children].forEach((b,k)=>b.setAttribute('aria-current',k===idx));const cp=$('#cap');cp.replaceChildren();if(it.title){const b=document.createElement('b');b.textContent=it.title;cp.append(b)}if(it.description)cp.append(it.description);const two=v=>String(v).padStart(2,'0');$('#cnt').textContent=two(idx+1)+' / '+two(n);
-    $('#lbbg i').style.backgroundImage='url("'+(it.thumb||it.file)+'")';
+    const src=it.thumb||it.file,bg=[...$('#lbbg').children];if(!bg.some(e=>e.classList.contains('on')&&e.dataset.src===src)){const nx=bg[0].classList.contains('on')?bg[1]:bg[0];nx.dataset.src=src;nx.style.backgroundImage='url("'+src+'")';bg.forEach(e=>e.classList.toggle('on',e===nx))}
     const r=$('#rail'),a=r.children[idx];if(a)r.scrollTo({left:a.offsetLeft-(r.clientWidth-a.offsetWidth)/2,behavior:RM.matches?'auto':'smooth'});
-    cp.scrollTop=0;if(!RM.matches)cp.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:450,easing:EASE})};
+    cp.scrollTop=0;if(!RM.matches)cp.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:320,easing:EASE})};
   try{await el.decode()}catch(e){
     let ok=false;if(it.thumb){el.src=it.file;try{await el.decode();ok=true}catch(_){}}
     if(!ok){if(my!==seq)return;const m=document.createElement('p');m.className='err';m.textContent='NÃO FOI POSSÍVEL CARREGAR ESTA FOTO';ST.replaceChildren(m);meta();return}}
@@ -521,8 +538,8 @@ async function showLb(o={}){
   const f=o.tile&&!RM.matches?geom(el,o.tile):null,dir=o.dir||0;
   if(f){el.style.transition='none';el.classList.add('on');
     const a=el.animate([f,{transform:'none',clipPath:'inset(0px)'}],{duration:640,easing:EASE});a.onfinish=a.oncancel=()=>{el.style.transition=''}}
-  else{el.style.setProperty('--x',dir*18+'px');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')))}
-  prev.forEach(p=>{p.classList.remove('on');p.style.setProperty('--x',-dir*18+'px');setTimeout(()=>p.remove(),700)});
+  else{el.style.setProperty('--x',dir*8+'px');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')))}
+  prev.forEach(p=>{p.classList.remove('on');p.style.setProperty('--x',-dir*8+'px');setTimeout(()=>p.remove(),700)});
   if(it.thumb&&it.file!==it.thumb){const hi=new Image();hi.src=it.file;hi.decode().then(()=>{if(my===seq){el.src=it.file;[1,-1].forEach(d=>{new Image().src=P[(idx+d+n)%n].file})}}).catch(()=>{})}
   else [1,-1].forEach(d=>{new Image().src=P[(idx+d+n)%n].file});
 }
